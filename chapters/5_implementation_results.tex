@@ -1,0 +1,97 @@
+\chapter{Implementation, Testing, and Results}\label{ch:results}
+
+% GUIDANCE: Show how the design was built, prove that it works, and
+% measure how well. Only include code that explains something important;
+% full source belongs in your repository, not the report.
+
+\section{Implementation}
+
+Describe how the main features were implemented. Short code excerpts can
+be shown with \texttt{minted}, as in Listing~\ref{lst:example}.
+
+% EXAMPLE CODE LISTING (minted). Change "python" to any Pygments lexer:
+% java, c, cpp, csharp, javascript, typescript, sql, bash, html, json, ...
+% To include a whole file:  \inputminted{python}{path/to/file.py}
+% Inline code:              \mintinline{python}|print("hi")|
+\begin{listing}[H]
+\begin{minted}{python}
+def fibonacci(n: int) -> list[int]:
+    """Return the first n Fibonacci numbers."""
+    sequence = [0, 1]
+    while len(sequence) < n:
+        sequence.append(sequence[-1] + sequence[-2])
+    return sequence[:n]
+\end{minted}
+\caption{Example code listing}
+\label{lst:example}
+\end{listing}
+
+Mathematical notation works as usual, for example
+Equation~\ref{eq:precision}:
+\begin{equation}
+    \text{Precision} = \frac{TP}{TP + FP}
+    \label{eq:precision}
+\end{equation}
+
+\subsection{User Interface}
+
+Include screenshots of the main screens (Figure~\ref{fig:main-ui}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{example-image-b}
+    \caption{Main application window (placeholder)}
+    \label{fig:main-ui}
+\end{figure}
+
+\subsection{Deployment}
+
+Explain how the system is packaged, installed or deployed.
+
+\subsection{Challenges Encountered}
+
+Describe significant technical problems and how you solved them.
+
+\section{Testing}
+
+\subsection{Testing Strategy}
+
+Describe the levels of testing (unit, integration, system, acceptance) and
+the tools used.
+
+\subsection{Test Results}
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of test results (example)}
+    \label{tab:test-results}
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Test suite} & \textbf{Tests} & \textbf{Passed} & \textbf{Coverage} \\
+        \midrule
+        Unit        & 0 & 0 & 0\% \\
+        Integration & 0 & 0 & 0\% \\
+        \midrule
+        \textbf{Total} & 0 & 0 & 0\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Performance Evaluation}
+
+Present benchmark results. Charts exported from Python (matplotlib) as PDF
+stay sharp at any zoom: \verb|plt.savefig("media/images/chart.pdf")|.
+
+\subsection{User Acceptance Testing}\label{subsec:uat}
+
+Describe participants, procedure and results. The full questionnaire is in
+Appendix~\ref{app:example}.
+
+\section{Evaluation Against Requirements}
+
+Map each requirement from Chapter~\ref{ch:design} to the evidence that it
+was met.
+
+\section{Chapter Summary}
+
+Summarize the implementation and the key results.

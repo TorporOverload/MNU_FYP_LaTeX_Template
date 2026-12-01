@@ -1,0 +1,52 @@
+name: Build PDF
+
+# Build the report on every push, on pull requests, and on demand.
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# Only keep the latest run per branch/PR; cancel superseded builds.
+concurrency:
+  group: build-pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+# Needed so the release step can attach the PDF when a tag is pushed.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX (LuaLaTeX + biber + minted)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          # Engine + shell-escape. The repo's .latexmkrc also sets these, so the
+          # build works whether or not the action injects the flags.
+          latexmk_use_lualatex: true
+          latexmk_shell_escape: true
+          # minted v3 needs Python + Pygments; py3-pygments pulls both (Alpine apk).
+          extra_system_packages: "py3-pygments"
+          # Do NOT pass -pdf here: that would force pdflatex. Engine comes from
+          # latexmk_use_lualatex / .latexmkrc.
+          args: -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-pdf
+          path: main.pdf
+          if-no-files-found: error
+
+      - name: Attach PDF to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: main.pdf

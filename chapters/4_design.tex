@@ -1,0 +1,79 @@
+\chapter{Requirement Analysis \& Design}\label{ch:design}
+
+% GUIDANCE: Specify WHAT the system must do (requirements) and HOW it is
+% structured (design). Diagrams (use case, sequence, architecture, ER,
+% UI wireframes) usually carry most of this chapter — export them as PNG or,
+% better, PDF/SVG-to-PDF for crisp vector output.
+
+\section{Requirements Analysis}
+
+\subsection{Functional Requirements}
+
+% Numbered requirement IDs make it easy to trace them to tests later.
+\begin{enumerate}[label=\textbf{FR\arabic*.}, leftmargin=3.2em]
+    \item The system shall allow the user to \ldots
+    \item The system shall \ldots
+    \item The system shall \ldots
+\end{enumerate}
+
+\subsection{Non-Functional Requirements}
+
+\begin{enumerate}[label=\textbf{NFR\arabic*.}, leftmargin=3.8em]
+    \item \textbf{Performance:} \ldots
+    \item \textbf{Usability:} \ldots
+    \item \textbf{Reliability:} \ldots
+    \item \textbf{Security:} \ldots
+\end{enumerate}
+
+\section{Use Case Analysis}
+
+Present the use case diagram (Figure~\ref{fig:use-case}) and describe the
+main actors and use cases.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{example-image-a}
+    \caption{Use case diagram (placeholder)}
+    \label{fig:use-case}
+\end{figure}
+
+\subsection{Sequence Diagrams}
+
+Show the key interactions step by step.
+
+\section{System Architecture}
+
+Describe the high-level components and how they communicate.
+
+\section{Database Design}
+
+Include the ER diagram and describe each table. A wide table can be placed
+on its own landscape page, as in Table~\ref{tab:schema}.
+
+% EXAMPLE LANDSCAPE TABLE. The page is rotated in the PDF viewer.
+% No "table" float here: \captionof + \linewidth use the full rotated width.
+% For very long tables use longtable inside landscape instead.
+% Delete this block if you do not need it.
+\begin{landscape}
+    \centering
+    \captionof{table}{Database schema (landscape example)}
+    \label{tab:schema}
+    \begin{tabularx}{\linewidth}{@{}llllX@{}}
+        \toprule
+        \textbf{Table} & \textbf{Column} & \textbf{Type} & \textbf{Key} & \textbf{Description} \\
+        \midrule
+        users & id      & INTEGER & PK & Unique identifier for the user. \\
+              & name    & TEXT    &    & Display name. \\
+        files & id      & INTEGER & PK & Unique identifier for the file. \\
+              & user\_id & INTEGER & FK & Owner of the file (references \texttt{users.id}). \\
+        \bottomrule
+    \end{tabularx}
+\end{landscape}
+
+\section{User Interface Design}
+
+Present wireframes or mock-ups and explain the design decisions.
+
+\section{Chapter Summary}
+
+Summarize the design and lead into Chapter~\ref{ch:results}.

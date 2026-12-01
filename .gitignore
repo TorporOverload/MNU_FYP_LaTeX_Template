@@ -1,0 +1,62 @@
+# ---- LaTeX build artifacts ----
+# Core auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.fmt
+*.fot
+*.xdv
+*.dvi
+
+# Bibliography (biblatex/biber) — regenerated from references.bib
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+# SyncTeX (editor <-> PDF sync; includes the transient (busy) file)
+*.synctex
+*.synctex.gz
+*.synctex*
+
+# Hyperref / nameref / other
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.acn
+*.acr
+*.alg
+*.loa
+*.lol
+
+# ---- minted (code listings) cache ----
+*.data.minted
+*.pyg
+*.pygtex
+*.pygstyle
+_minted-*/
+.minted/
+
+# ---- Generated PDF ----
+# Ignore only the compiled report at the repo root.
+# (Figures and forms under media/ are tracked source files — keep them.)
+/main.pdf
+
+# ---- Editor / OS clutter ----
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

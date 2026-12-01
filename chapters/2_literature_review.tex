@@ -1,0 +1,64 @@
+\chapter{Literature Review}\label{ch:literature-review}
+
+% GUIDANCE: A literature review is a critical synthesis, not a list of
+% summaries. Group sources by theme, compare them, and keep steering toward
+% the gap your project fills. Typical flow:
+%   introduction -> theory/foundations -> existing systems -> comparison
+%   -> limitations / research gap -> summary.
+
+\section{Introduction}
+
+Explain what this chapter covers and how the sources were selected (for
+example, databases searched, years considered, keywords used).
+
+\section{Theoretical Foundations}
+
+Review the core concepts, algorithms and standards your project builds on.
+Cite primary sources where possible \parencite{sample-article, sample-inproceedings}.
+
+\subsection{Concept One}
+
+Discuss the concept, its variants and trade-offs.
+
+\subsection{Concept Two}
+
+Discuss the concept, its variants and trade-offs.
+
+\section{Existing Systems and Related Work}
+
+Describe comparable products, tools or research prototypes. For software
+products, cite their documentation or website \parencite{sample-online}.
+
+\section{Comparison of Existing Approaches}
+
+A comparison table makes strengths and weaknesses easy to see.
+Table~\ref{tab:comparison} is an example.
+
+% EXAMPLE TABLE (booktabs). Use \toprule, \midrule, \bottomrule — avoid
+% vertical lines. "X" columns from tabularx stretch to fill the width.
+\begin{table}[H]
+    \centering
+    \caption{Comparison of existing solutions (example)}
+    \label{tab:comparison}
+    \begin{tabularx}{\textwidth}{@{}lccX@{}}
+        \toprule
+        \textbf{System} & \textbf{Feature A} & \textbf{Feature B} & \textbf{Notes} \\
+        \midrule
+        System 1 & \checkmark & --         & Strong at A but lacks B. \\
+        System 2 & --         & \checkmark & Requires a server. \\
+        System 3 & \checkmark & \checkmark & Commercial, closed source. \\
+        \midrule
+        \textbf{This project} & \checkmark & \checkmark & Addresses both. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Research Gap}
+
+State clearly what existing work does not do, and how your project
+positions itself to address that gap.
+
+\section{Summary}
+
+Summarize the key findings of the review and link them to the methodology
+in Chapter~\ref{ch:methodology}.

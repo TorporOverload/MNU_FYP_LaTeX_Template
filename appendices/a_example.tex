@@ -1,0 +1,40 @@
+% ============================================================================
+% EXAMPLE APPENDIX WRITTEN IN LaTeX
+% Copy this file for each extra appendix and \input it in main.tex after
+% \appendix. Keep \loaentry{...} identical to the \chapter title so the
+% appendix shows up in the List of Appendices.
+% ============================================================================
+\chapter{User Acceptance Testing Materials}
+\label{app:example}
+\loaentry{User Acceptance Testing Materials}
+
+This appendix reproduces the questionnaire given to participants during user
+acceptance testing (Section~\ref{subsec:uat}).
+
+\section*{Questionnaire}
+\addcontentsline{toc}{section}{Questionnaire}
+
+Each statement was rated from 1 (strongly disagree) to 5 (strongly agree).
+
+\begin{enumerate}[label=Q\arabic*., leftmargin=2.6em]
+    \item I think that I would like to use this system frequently.
+    \item I found the system unnecessarily complex.
+    \item I thought the system was easy to use.
+\end{enumerate}
+
+\section*{Responses}
+\addcontentsline{toc}{section}{Responses}
+
+\begin{table}[H]
+    \centering
+    \caption{Questionnaire responses (example)}
+    \label{tab:uat-responses}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Participant} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} \\
+        \midrule
+        P1 & 5 & 1 & 4 \\
+        P2 & 4 & 2 & 5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,0 +1,188 @@
+% ============================================================================
+% PREAMBLE — packages, fonts, page layout and heading styles.
+% ----------------------------------------------------------------------------
+% Students normally do NOT need to edit this file. It implements the FYP
+% formatting rules (12pt Times New Roman, A4, 1-inch margins, 1.5 spacing,
+% centred uppercase chapter titles, APA 7 references).
+%
+% Requires LuaLaTeX (fontspec/polyglossia) and shell-escape (minted).
+% See README.md for compile instructions.
+% ============================================================================
+
+% --- Page layout -------------------------------------------------------------
+\usepackage[a4paper, top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{setspace}           % \onehalfspacing, \singlespacing
+
+% --- Graphics, floats, inserted PDFs -----------------------------------------
+\usepackage{graphicx}
+\usepackage{float}              % [H] placement
+\usepackage{pdfpages}           % \includepdf for forms and PDF appendices
+\usepackage{pdflscape}          % landscape pages for wide tables
+\graphicspath{{media/images/}}  % so \includegraphics{logo.jpg} just works
+
+% --- Tables and lists --------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+% --- Maths -------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Colours -----------------------------------------------------------------
+\usepackage{xcolor}
+
+% --- Language and fonts (LuaLaTeX) -------------------------------------------
+% polyglossia handles language settings (hyphenation etc.). Do not load babel
+% too: the two are mutually exclusive.
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+
+% Body font: Times New Roman (FYP handbook requirement). On machines without
+% it (Linux, Overleaf, GitHub Actions) fall back to TeX Gyre Termes, a
+% metric-compatible clone, so pagination stays identical.
+\IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{TeX Gyre Termes}}
+
+% Monospace font for code: JetBrains Mono (bundled in media/fonts/ttf).
+\setmonofont{JetBrainsMono}[
+    Path           = media/fonts/ttf/,
+    Extension      = .ttf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+    Scale          = 0.85,
+]
+
+% --- Hyperlinks --------------------------------------------------------------
+\usepackage[
+    colorlinks = true,
+    linkcolor  = black,   % TOC / cross-references
+    citecolor  = blue,
+    urlcolor   = blue,
+    bookmarksnumbered = true,
+    pdfborder  = {0 0 0},
+]{hyperref}
+
+\hypersetup{
+    pdftitle    = {\ProjectTitle},
+    pdfauthor   = {\StudentName},
+    pdfsubject  = {Final Year Project Report},
+    pdfkeywords = {\PDFKeywords},
+}
+
+% --- Bibliography: APA 7 via biblatex + biber -------------------------------
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber]{biblatex}
+\DeclareLanguageMapping{english}{english-apa}
+\addbibresource{references.bib}
+\setlength{\bibhang}{0.5in}               % APA hanging indent
+\setlength{\bibitemsep}{\baselineskip}    % blank line between entries
+\AtBeginBibliography{\raggedright}
+
+% --- Captions and code listings (minted) -------------------------------------
+\usepackage{caption}
+\usepackage[newfloat]{minted}
+\setminted{
+    breaklines = true,
+    linenos    = true,
+    numbersep  = 8pt,
+    tabsize    = 4,
+    fontsize   = \small,
+    style      = tango,   % any Pygments style: friendly, monokai, vs, ...
+}
+\SetupFloatingEnvironment{listing}{name=Listing, listname=List of Listings}
+
+% --- Headings ----------------------------------------------------------------
+\usepackage{titlesec}
+
+% Chapter: centred, bold, uppercase, single line — "1. INTRODUCTION"
+\titleformat{\chapter}[block]
+    {\normalfont\large\bfseries\centering}{\thechapter.}{0.5em}{\uppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{2\baselineskip}
+
+% Sections: flush left, bold, 12pt (handbook caps headings at 12pt)
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% --- Headers and footers -----------------------------------------------------
+% Header: current chapter. Footer: faculty name (left), page number (right).
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot[L]{\Faculty}
+\fancyfoot[R]{\thepage}
+\renewcommand{\footrulewidth}{1pt}
+
+% Chapter opening pages use "plain": footer only, no rules.
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[L]{\Faculty}%
+    \fancyfoot[R]{\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+}
+
+% ============================================================================
+% HELPER COMMANDS
+% ============================================================================
+\makeatletter
+
+% ---- List of Appendices -----------------------------------------------------
+% A separate list (.loa) alongside the List of Tables / Figures.
+\newcommand*{\l@appendix}[2]{\@dottedtocline{0}{0em}{2.3em}{#1}{#2}}
+\newcommand{\listofappendices}{%
+    \chapter*{List of Appendices}%
+    \phantomsection
+    \addcontentsline{toc}{chapter}{List of Appendices}%
+    \@starttoc{loa}}
+
+% \loaentry{Title}
+%   Put directly after \chapter{Title} in an appendix written in LaTeX so it
+%   also appears in the List of Appendices.
+\newcommand{\loaentry}[1]{%
+    \addcontentsline{loa}{appendix}{\protect\numberline{\thechapter}#1}}
+
+% \pdfappendixhead{label}{Title}
+%   Starts an appendix that consists only of an inserted PDF: assigns the next
+%   letter (A, B, ...), adds TOC + List of Appendices entries and a label, but
+%   prints no heading page. Follow it with \includepdfsafe.
+\newcommand{\pdfappendixhead}[2]{%
+    \clearpage\phantomsection\refstepcounter{chapter}%
+    \chaptermark{#2}%
+    \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#2}%
+    \addcontentsline{loa}{appendix}{\protect\numberline{\thechapter}#2}%
+    \label{#1}}
+
+\makeatother
+
+% \includepdfsafe[pages]{path/to/file.pdf}
+%   Inserts a PDF with the normal header/footer. If the file is missing, a
+%   clearly marked placeholder page is printed instead of failing the build,
+%   so the template compiles before you have your signed forms.
+\newcommand{\includepdfsafe}[2][-]{%
+    \IfFileExists{#2}%
+        {\includepdf[pages={#1}, pagecommand={\thispagestyle{fancy}}]{#2}}%
+        {\clearpage
+         \thispagestyle{fancy}%
+         \vspace*{\fill}%
+         \begin{center}
+            \fbox{\parbox{0.8\textwidth}{\centering\singlespacing
+                \textbf{PLACEHOLDER}\\[0.5em]
+                Missing file: \texttt{\detokenize{#2}}\\[0.5em]
+                Add the scanned/exported PDF at this path and recompile.}}
+         \end{center}%
+         \vspace*{\fill}%
+         \clearpage}%
+}

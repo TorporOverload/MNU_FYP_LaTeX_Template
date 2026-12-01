@@ -1,0 +1,21 @@
+\section*{List of Abbreviations}
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+% Add one row per abbreviation, in alphabetical order:   ABBR & Meaning \\
+% longtable lets the list continue across pages automatically.
+% (LTleft/LTright are fixed to avoid an "Infinite glue shrinkage" error that
+%  LuaLaTeX raises when a centred longtable breaks across pages.)
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\begin{longtable}{@{}>{\bfseries}l@{\hspace{2em}}p{0.72\textwidth}@{}}
+    API   & Application Programming Interface \\
+    FYP   & Final Year Project \\
+    GUI   & Graphical User Interface \\
+    SDLC  & Software Development Life Cycle \\
+    SQL   & Structured Query Language \\
+    UAT   & User Acceptance Testing \\
+    UML   & Unified Modeling Language \\
+\end{longtable}
+
+\clearpage
