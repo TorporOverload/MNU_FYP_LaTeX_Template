@@ -14,6 +14,11 @@ handbook formatting rules so you can focus on writing:
   placeholders until you have them
 - Syntax-highlighted code listings (minted) in JetBrains Mono
 
+> [!WARNING]
+> The university logo belongs to The Maldives National University (MNU). Use it only for official university submissions.
+>
+> This template is not an official MNU document. Always refer to the latest FYP handbook and follow your supervisor's instructions, as they take precedence.
+
 ---
 
 ## 1. Folder layout
@@ -208,10 +213,4 @@ Appendices are lettered **A, B, C, …** in the order they appear in `main.tex`.
 
 ## 6. Credits & licences
 
-- Template structure derived from a completed MNU FYP report.
 - JetBrains Mono: SIL Open Font License 1.1.
-- The university logo belongs to The Maldives National University. Use it only
-  for official university submissions.
-
-This template is not an official MNU document. Always check the latest FYP
-handbook and your supervisor's instructions, which take precedence.
